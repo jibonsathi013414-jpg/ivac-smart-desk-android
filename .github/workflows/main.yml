@@ -1,0 +1,30 @@
+
+name: Build IVAC Smart Desk APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Build information
+        run: |
+          echo "IVAC Smart Desk source ZIP found:"
+          ls -lh *.zip
+
+      - name: Upload source ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: ivac-smart-desk-source
+          path: '*.zip'
