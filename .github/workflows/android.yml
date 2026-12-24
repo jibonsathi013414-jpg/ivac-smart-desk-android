@@ -23,9 +23,15 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract Android project
+        run: unzip -q ivac-smart-desk-android-project.zip
+
+      - name: Install PDF reader locally
         run: |
-          unzip -q ivac-smart-desk-android-project.zip
-          ls -la ivac_android_project
+          cd ivac_android_project/app/src/main/assets
+          curl -fL https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js -o pdf.min.js
+          curl -fL https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js -o pdf.worker.min.js
+          sed -i 's|https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js|./pdf.min.js|g' index.html
+          sed -i 's|https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js|./pdf.worker.min.js|g' index.html
 
       - name: Build APK
         run: gradle -p ivac_android_project assembleDebug
